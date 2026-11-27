@@ -1,0 +1,118 @@
+.grid-pizzas-grandes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+    gap: var(--espaciado-lg);
+    margin-top: var(--espaciado-md);
+}
+
+.tarjeta-pizza-grande {
+    background-color: var(--color-fondo-crema);
+    border: 1px solid var(--color-borde-crema);
+    border-radius: 0.75rem;
+    padding: var(--espaciado-md);
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-pizza-grande:hover {
+    transform: translateY(-0.3125rem);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.corazon-favorito {
+    position: absolute;
+    top: var(--espaciado-md);
+    right: var(--espaciado-md);
+    font-size: var(--fuente-lg);
+    cursor: pointer;
+    background: #ffffff;
+    padding: var(--espaciado-sm);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 5;
+}
+
+.tarjeta-pizza-grande img {
+    width: 100%;
+    height: 13.75rem;  /* 220px */
+    object-fit: cover;
+    border-radius: 0.5rem;
+    margin-bottom: var(--espaciado-sm);
+}
+
+.tarjeta-pizza-grande h3 { 
+    font-size: var(--fuente-lg); 
+    margin: var(--espaciado-sm) 0; 
+    color: #1c1917; 
+}
+
+.tarjeta-pizza-grande .precio {
+    display: inline-block;
+    font-size: var(--fuente-md);
+    font-weight: bold;
+    color: var(--color-rojo);
+    background-color: #fee2e2;
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    border-radius: 1.25rem;
+    margin-top: var(--espaciado-sm);
+}
+
+.btn-filtro {
+    background-color: #ffffff;
+    border: 1px solid var(--color-verde-principal);
+    color: var(--color-verde-principal);
+    padding: var(--espaciado-sm) var(--espaciado-md);
+    border-radius: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: var(--fuente-sm);
+    transition: all 0.2s ease;
+}
+
+.btn-filtro:hover { 
+    background-color: var(--color-verde-principal); 
+    color: #ffffff; 
+}
+
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    margin-top: var(--espaciado-md);
+    background-color: #ffffff;
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    min-width: 34.375rem;  /* 550px */
+}
+
+th, td { 
+    padding: var(--espaciado-md); 
+    border-bottom: 1px solid #ddd; 
+    text-align: left; 
+    font-size: var(--fuente-sm); 
+}
+
+thead th { 
+    background-color: var(--color-rojo); 
+    color: #fff; 
+}
+
+td.numero { 
+    text-align: right; 
+    font-weight: bold; 
+    color: var(--color-rojo); 
+}
+
+/* Grid para zonas de cobertura */
+.grid-zonas-cobertura {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr));
+    gap: var(--espaciado-md);
+}

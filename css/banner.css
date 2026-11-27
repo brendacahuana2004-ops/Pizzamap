@@ -1,0 +1,36 @@
+.banner-promocional {
+    background: linear-gradient(135deg, var(--color-verde-principal) 0%, var(--color-verde-claro) 100%);
+    color: #ffffff;
+    border-radius: 0.75rem;
+    padding: var(--espaciado-xl);
+    max-width: 1100px;
+    margin: var(--espaciado-md) auto;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.badge-nuevo {
+    background-color: var(--color-verde-lima);
+    color: #000;
+    padding: var(--espaciado-xs) var(--espaciado-sm);
+    border-radius: 0.25rem;
+    font-weight: bold;
+    font-size: var(--fuente-xs);
+}
+
+.precio-banner {
+    display: block;
+    font-size: var(--fuente-xl);
+    font-weight: bold;
+    color: var(--color-amarillo);
+    margin: var(--espaciado-md) 0;
+}
+
+.btn-comprar-banner {
+    background-color: var(--color-rojo-claro);
+    color: #ffffff;
+    padding: var(--espaciado-sm) var(--espaciado-lg);
+    border-radius: 1.875rem;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
