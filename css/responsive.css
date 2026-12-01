@@ -1,0 +1,98 @@
+.historia-cuadricula-video {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaciado-lg);
+    align-items: center;
+}
+
+@media(max-width: 768px) {
+    .modal-cuadricula { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .historia-cuadricula-video { 
+        grid-template-columns: 1fr !important; 
+    }
+}
+
+@media(max-width: 600px) {
+    .contenedor-nav-superior { 
+        flex-direction: column; 
+        text-align: center; 
+    }
+    
+    .menu-enlaces-superior { 
+        display: flex; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+        gap: var(--espaciado-sm); 
+        margin: var(--espaciado-sm) 0; 
+    }
+    
+    .acciones-usuario { 
+        justify-content: center; 
+    }
+    
+    .contenedor-pie-corporativo { 
+        flex-direction: column; 
+        text-align: center; 
+    }
+}
+
+@media(max-width: 480px) {
+    .encabezado-corporativo {
+        padding: var(--espaciado-sm);
+    }
+    
+    .contenedor-nav-superior {
+        gap: var(--espaciado-sm);
+    }
+    
+    .logo-marca {
+        flex-direction: column;
+        gap: var(--espaciado-xs);
+    }
+    
+    .icono-marca-pizza {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    
+    h1 {
+        font-size: var(--fuente-lg);
+    }
+    
+    .menu-enlaces-superior a {
+        font-size: var(--fuente-xs);
+        margin: 0 var(--espaciado-xs);
+    }
+    
+    .btn-login, 
+    .btn-favoritos, 
+    .btn-seguimiento {
+        font-size: var(--fuente-xs);
+        padding: var(--espaciado-xs) var(--espaciado-sm);
+    }
+    
+    .carrito-badge {
+        font-size: var(--fuente-xs);
+        padding: var(--espaciado-xs) var(--espaciado-sm);
+    }
+    
+    section {
+        padding: var(--espaciado-md);
+    }
+    
+    .grid-pizzas-grandes {
+        grid-template-columns: 1fr;
+        gap: var(--espaciado-md);
+    }
+    
+    .banner-promocional {
+        padding: var(--espaciado-md);
+    }
+    
+    .precio-banner {
+        font-size: var(--fuente-lg);
+    }
+}

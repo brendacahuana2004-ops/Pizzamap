@@ -1,0 +1,120 @@
+.modal-fondo {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: var(--espaciado-md);
+}
+
+.modal-fondo.activo {
+    display: flex;
+}
+
+.modal-contenido {
+    background: #ffffff;
+    width: 100%;
+    border-radius: 0.75rem;
+    padding: var(--espaciado-lg);
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: var(--espaciado-md); 
+    right: var(--espaciado-lg);
+    font-size: var(--fuente-xl);
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-cuadricula {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaciado-lg);
+}
+
+.precio-actual { 
+    font-size: var(--fuente-xl); 
+    font-weight: bold; 
+    color: var(--color-verde-exito); 
+}
+
+.input-modal { 
+    width: 100%; 
+    padding: var(--espaciado-sm); 
+    border: 1px solid #ccc; 
+    border-radius: 0.375rem; 
+    margin-top: var(--espaciado-xs); 
+    font-size: var(--fuente-base);
+}
+
+.btn-agregar-pedido, 
+.btn-primario {
+    background: var(--color-rojo);
+    color: #fff;
+    border: none;
+    width: 100%;
+    padding: var(--espaciado-md);
+    font-weight: bold;
+    font-size: var(--fuente-base);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    margin-top: var(--espaciado-md);
+}
+
+/* Clases específicas para modales */
+.flex-1 { flex: 1; }
+.border-bottom-seguimiento { border-bottom: 2px solid var(--color-borde-crema); }
+.badge-estado {
+    background: var(--color-verde-exito);
+    color: white;
+    padding: var(--espaciado-xs) var(--espaciado-sm);
+    border-radius: 0.9375rem;
+    font-weight: bold;
+    font-size: var(--fuente-xs);
+}
+.precio-actual-modal {
+    font-size: var(--fuente-lg);
+    font-weight: bold;
+    color: var(--color-rojo);
+}
+.btn-ingresar {
+    width: 100%;
+    padding: var(--espaciado-sm);
+    background: var(--color-rojo);
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0.375rem;
+    margin-top: var(--espaciado-sm);
+}
+.btn-verificar-ubicacion {
+    margin-bottom: var(--espaciado-md);
+    padding: var(--espaciado-sm) var(--espaciado-lg);
+    background: var(--color-rojo);
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0.3125rem;
+}
+.btn-confirmar-pago {
+    width: 100%;
+    padding: var(--espaciado-md);
+    background: var(--color-verde-exito);
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0.375rem;
+}

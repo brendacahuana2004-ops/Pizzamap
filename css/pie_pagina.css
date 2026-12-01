@@ -1,0 +1,54 @@
+footer { 
+    background-color: #1c1917; 
+    color: #ffffff; 
+    padding: var(--espaciado-xl) var(--espaciado-md); 
+    font-size: var(--fuente-sm); 
+}
+
+.contenedor-pie-corporativo {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: var(--espaciado-lg);
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.columna-pie h3 { 
+    color: var(--color-amarillo-oscuro); 
+    margin-bottom: var(--espaciado-sm); 
+    font-size: var(--fuente-base); 
+}
+
+.columna-pie ul { 
+    list-style: none; 
+    padding: 0; 
+}
+
+.columna-pie ul li { 
+    margin-bottom: var(--espaciado-xs); 
+}
+
+.columna-pie ul li a { 
+    color: #fff; 
+    text-decoration: none; 
+}
+
+.columna-pie ul li a:hover { 
+    color: var(--color-amarillo-oscuro); 
+}
+
+.redes-sociales a { 
+    color: var(--color-amarillo-oscuro); 
+    text-decoration: none; 
+    margin: 0 var(--espaciado-xs); 
+}
+
+.derechos-autor { 
+    text-align: center; 
+    margin-top: var(--espaciado-lg); 
+    border-top: 1px solid #333; 
+    padding-top: var(--espaciado-md); 
+    font-size: var(--fuente-xs); 
+}

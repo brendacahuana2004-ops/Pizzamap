@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonas de Delivery | Pizza Mape's Trujillo</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header class="encabezado-corporativo">
+        <div class="contenedor-nav-superior">
+            <div class="logo-marca flex gap-12">
+                <img src="img/icono.jpg" alt="Icono Pizza Mape's" class="icono-marca-pizza">
+                <h1>Pizza Mape's Trujillo</h1>
+            </div>
+
+            <button class="btn-hamburguesa" id="btn-hamburguesa" aria-label="Abrir menú">
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+                <span class="linea-hamburguesa"></span>
+            </button>
+
+            <nav class="menu-enlaces-superior" id="menu-navegacion">
+                <a href="index.html">Menú</a>
+                <a href="promos.html">Promociones</a>
+                <a href="complementos.html">Complementos</a>
+                <a href="carta.html">Carta Base</a>
+                <a href="contacto.html">Locales</a>
+                <a href="nosotros.html">Conócenos</a>
+            </nav>
+
+            <div class="acciones-usuario">
+                <button type="button" class="btn-login" onclick="abrirLogin()">Iniciar Sesión</button>
+                <button type="button" class="btn-favoritos" onclick="abrirMisFavoritosModal()">❤️ Favoritos</button>
+                <button type="button" class="btn-seguimiento" onclick="iniciarSeguimientoPedido()">Sigue tu
+                    pedido</button>
+                <div class="carrito-badge" id="carrito-btn" onclick="abrirCarritoPago()">🛒 S/ <span
+                        id="monto-carrito">0.00</span></div>
+            </div>
+        </div>
+    </header>
+
+    <footer>
+        <div class="contenedor-pie-corporativo">
+            <div class="columna-pie">
+                <h2>Pizza Mape's Trujillo</h2>
+                <p>Atención: 6:00 p.m. a 11:00 p.m.</p>
+                <div class="redes-sociales margin-top-10">
+                    <p><strong>Síguenos en:</strong></p>
+                    <a href="https://www.facebook.com/MapesPizza/" target="_blank">Facebook</a>
+                </div>
+            </div>
+            <div class="columna-pie">
+                <h3>Nuestros Productos</h3>
+                <ul>
+                    <li><a href="index.html">Pizzas</a></li>
+                    <li><a href="promos.html">Promociones</a></li>
+                    <li><a href="complementos.html">Combos</a></li>
+                </ul>
+            </div>
+            <div class="columna-pie">
+                <h3>Ayuda y Conócenos</h3>
+                <ul>
+                    <li><a href="nosotros.html">Conócenos</a></li>
+                    <li><a href="#" onclick="iniciarSeguimientoPedido()">Seguimiento de Pedido</a></li>
+                </ul>
+            </div>
+
+            <div class="columna-pie">
+                <h3>Métodos de Pago</h3>
+                <p>Yape, Plin, Tarjeta Visa/Mastercard y Efectivo.</p>
+            </div>
+        </div>
+        <div class="derechos-autor">
+            <p>© 2026 Pizza Mape's Trujillo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="modal-favoritos" class="modal-fondo">
+        <div class="modal-contenido max-width-700 padding-20">
+            <span class="modal-cerrar" onclick="cerrarFavoritosModal()">&times;</span>
+            <h2>❤️ Mis Pizzas Favoritas</h2>
+            <div id="lista-favoritos-contenido"
+                class="grid-pizzas-grandes margin-top-15 max-height-450 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <div id="modal-login" class="modal-fondo">
+        <div class="modal-contenido max-width-500 text-left padding-20">
+            <span class="modal-cerrar" onclick="cerrarLogin()">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form onsubmit="procesarLogin(event)">
+                <label>Correo Electrónico:</label>
+                <input type="email" id="login-email" required placeholder="tucorreo@email.com" class="input-modal">
+                <label>Contraseña:</label>
+                <input type="password" id="login-pass" required placeholder="********"
+                    class="input-modal margin-bottom-15">
+                <button type="submit" class="btn-ingresar">INGRESAR</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-carrito" class="modal-fondo">
+        <div class="modal-contenido max-width-500 padding-20">
+            <span class="modal-cerrar" onclick="cerrarCarrito()">&times;</span>
+            <h2>🛒 Resumen de tu Pedido y Pago</h2>
+            <div id="detalle-carrito-contenido" class="margin-top-15 margin-bottom-15 max-height-250 overflow-y-auto">
+            </div>
+            <h3>Selecciona Método de Pago:</h3>
+            <div class="flex-column gap-8 margin-top-10 margin-bottom-10 text-left">
+                <label><input type="radio" name="pago" value="yape" checked onclick="mostrarOpcionesBanco(false)"> Yape
+                    / Plin</label>
+                <label><input type="radio" name="pago" value="tarjeta" onclick="mostrarOpcionesBanco(true)"> Tarjeta de
+                    Crédito / Débito</label>
+                <label><input type="radio" name="pago" value="efectivo" onclick="mostrarOpcionesBanco(false)">
+                    Efectivo</label>
+            </div>
+            <div id="contenedor-seleccion-banco" class="display-none margin-top-10 margin-bottom-10 text-left">
+                <label><strong>Selecciona tu Entidad Bancaria:</strong></label>
+                <select id="select-banco-tarjeta" class="input-modal margin-top-5">
+                    <option value="BCP">BCP - Banco de Crédito del Perú</option>
+                    <option value="Interbank">Interbank</option>
+                    <option value="BBVA">BBVA Perú</option>
+                    <option value="Scotiabank">Scotiabank</option>
+                    <option value="Banco de la Nación">Banco de la Nación</option>
+                </select>
+            </div>
+            <button type="button" class="btn-confirmar-pago" onclick="procesarPagoInteligente()">CONFIRMAR Y
+                PAGAR</button>
+        </div>
+    </div>
+
+    <div id="modal-personalizacion" class="modal-fondo">
+        <div class="modal-contenido max-width-850 padding-20">
+            <span class="modal-cerrar" onclick="cerrarModal()">&times;</span>
+            <div class="modal-cuadricula flex gap-20">
+                <div class="modal-imagen flex-1">
+                    <img id="modal-img" src="" alt="Producto"
+                        class="width-100 height-260 object-fit-cover border-radius-8">
+                    <h2 id="modal-titulo" class="margin-top-15"></h2>
+                    <span id="modal-precio" class="precio-actual-modal"></span>
+                </div>
+                <div class="modal-info-pasos flex-1 text-left">
+                    <div class="bloque-paso">
+                        <label class="margin-top-5"><strong>Tamaño de la Pizza:</strong></label>
+                        <select id="p1-tamano" class="input-modal margin-top-5 margin-bottom-10">
+                            <option value="Personal (22cm)">Personal (22cm)</option>
+                            <option value="Mediana (30cm)">Mediana (30cm)</option>
+                            <option value="Familiar (38cm)" selected>Familiar (38cm)</option>
+                            <option value="Gigante Party (45cm)">Gigante Party (45cm)</option>
+                        </select>
+                        <label class="margin-top-10"><strong>Tipo de Masa:</strong></label>
+                        <select id="p1-masa" class="input-modal margin-top-5 margin-bottom-10">
+                            <option value="Masa Artesanal Tradicional">Masa Artesanal Tradicional</option>
+                            <option value="Masa Delgada Tostada">Masa Delgada Tostada</option>
+                            <option value="Masa Gruesa con Bordes de Queso">Masa Gruesa con Bordes de Queso (+S/ 5.00)
+                            </option>
+                        </select>
+                        <label class="margin-top-10"><strong>Aperitivo Adicional:</strong></label>
+                        <select id="p1-aperitivo" class="input-modal margin-top-5 margin-bottom-10">
+                            <option value="Ninguno">Ninguno</option>
+                            <option value="Extra de Queso Mozzarella (+S/ 6.00)">Extra de Queso Mozzarella (+S/ 6.00)
+                            </option>
+                            <option value="Extra de Pepperoni (+S/ 6.00)">Extra de Pepperoni (+S/ 6.00)</option>
+                            <option value="Porción de Tequeños (+S/ 15.00)">Porción de Tequeños (+S/ 15.00)</option>
+                            <option value="Alitas BBQ x6 (+S/ 22.00)">Alitas BBQ x6 (+S/ 22.00)</option>
+                        </select>
+                        <label class="margin-top-10"><strong>Bebida Adicional:</strong></label>
+                        <select id="p1-bebida" class="input-modal margin-top-5 margin-bottom-15">
+                            <option value="Ninguna">Ninguna</option>
+                            <option value="Gaseosa Inka Kola 1.5L (+S/ 9.00)">Gaseosa Inka Kola 1.5L (+S/ 9.00)</option>
+                            <option value="Gaseosa Coca Cola 1.5L (+S/ 9.00)">Gaseosa Coca Cola 1.5L (+S/ 9.00)</option>
+                            <option value="Agua Mineral 600ml (+S/ 4.00)">Agua Mineral 600ml (+S/ 4.00)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-agregar-pedido" onclick="confirmarAgregadoCarrito()">AGREGAR AL
+                        PEDIDO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-seguimiento" class="modal-fondo">
+        <div class="modal-contenido max-width-700 padding-20 text-left">
+            <span class="modal-cerrar" onclick="cerrarSeguimiento()">&times;</span>
+            <h2>Seguimiento de tu Pedido</h2>
+            <p><strong id="rastreo-pedido-id">Pedido</strong></p>
+            <span id="rastreo-estado-badge" class="badge-estado-rastreo">Preparando tu pizza</span>
+            <div class="rastreo-tiempo-caja">
+                <small>Tiempo estimado de llegada</small>
+                <div id="contador-tiempo-restante" class="rastreo-tiempo">25:00 min</div>
+            </div>
+            <p class="margin-top-10"><strong>Tu ubicación:</strong> <span id="coordenadas-usuario-txt"></span></p>
+            <p class="margin-top-5"><small>El mapa muestra por dónde va tu repartidor y se actualiza cada 20
+                    segundos.</small></p>
+            <iframe id="iframe-mapa-rastreo" class="mapa-iframe" title="Mapa de seguimiento" loading="lazy"
+                src=""></iframe>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
